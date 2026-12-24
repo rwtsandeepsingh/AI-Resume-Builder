@@ -1,10 +1,26 @@
 import { useNavigate, Link } from "react-router";
+import { useState } from "react";
+import { useAuth } from "../hooks/useAuth";
 const Register = () => {
-  useNavigate();
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+  const [username, setUsername] = useState(null);
+  const [email, setEmail] = useState(null);
+  const [password, setPassword] = useState(null);
+
+  const { loading, handleRegister } = useAuth();
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    await handleRegister({ username, email, password });
+    navigate("/");
   };
 
+  if (loading) {
+    return (
+      <main>
+        <h1>Loading...</h1>
+      </main>
+    );
+  }
   return (
     <main>
       <div className="form-container">
@@ -18,6 +34,9 @@ const Register = () => {
               id="username"
               name="username"
               placeholder="Enter username"
+              onChange={(e) => {
+                setUsername(e.target.value);
+              }}
             />
           </div>
           <div className="input-group">
@@ -27,6 +46,9 @@ const Register = () => {
               id="email"
               name="email"
               placeholder="Enter email address"
+              onChange={(e) => {
+                setEmail(e.target.value);
+              }}
             />
           </div>
           <div className="input-group">
@@ -36,6 +58,9 @@ const Register = () => {
               id="password"
               name="password"
               placeholder="Enter username..."
+              onChange={(e) => {
+                setPassword(e.target.value);
+              }}
             />
           </div>
 

@@ -33,6 +33,7 @@ export const registerUser = async (req, res) => {
     res.cookie("token", token);
 
     return res.status(201).json({
+      success: true,
       message: "New user created successfully",
       newUser: {
         id: newUser._id,
@@ -78,7 +79,8 @@ export const loginUser = async (req, res) => {
       { expiresIn: "1d" },
     );
     res.cookie("token", token);
-    res.status(200).json({
+    return res.status(200).json({
+      success: true,
       message: "user logged in successfully..",
       user: {
         id: user._id,
@@ -125,6 +127,7 @@ export const getme = async (req, res) => {
     const id = req.user.id;
     const user = await User.findById(id);
     return res.status(500).json({
+      success: true,
       user: {
         id: user.id,
         username: user.username,
